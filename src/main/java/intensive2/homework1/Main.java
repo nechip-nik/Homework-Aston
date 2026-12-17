@@ -3,11 +3,11 @@ package intensive2.homework1;
 public class Main {
     public static void main(String[] args) {
         MyHashMap<Integer, String> hashmap1 = new MyHashMap<Integer, String>(10);
-        hashmap1.put(1,"a");
-        hashmap1.put(2,"b");
-        hashmap1.put(3,"c");
-        hashmap1.put(4,"d");
-        hashmap1.put(5,"e");
+        hashmap1.put(1, "a");
+        hashmap1.put(2, "b");
+        hashmap1.put(3, "c");
+        hashmap1.put(4, "d");
+        hashmap1.put(5, "e");
 
         System.out.println("Check put:");
         System.out.println(hashmap1);
@@ -22,11 +22,11 @@ public class Main {
         hashmap1.remove(3);
         System.out.println(hashmap1);
 
-        MyHashMap<String,String> hashmap2 = new MyHashMap<String, String>(8);
-        hashmap2.put("Nikita","Bobrov");
-        hashmap2.put("Ivan","Ivanov");
-        hashmap2.put("Petr","Petrov");
-        hashmap2.put("Nikita","Nikitov");
+        MyHashMap<String, String> hashmap2 = new MyHashMap<String, String>(8);
+        hashmap2.put("Nikita", "Bobrov");
+        hashmap2.put("Ivan", "Ivanov");
+        hashmap2.put("Petr", "Petrov");
+        hashmap2.put("Nikita", "Nikitov");
         System.out.println("Check put in backet:");
         System.out.println(hashmap2);
 
