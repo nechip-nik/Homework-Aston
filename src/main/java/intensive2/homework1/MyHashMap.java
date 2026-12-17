@@ -3,8 +3,8 @@ package intensive2.homework1;
 public class MyHashMap<K, V> {
 
     private static class Node<K, V> {
-        private int hash;
-        private K key;
+        private final int hash;
+        private final K key;
         private V value;
         private Node<K, V> next;
 
@@ -32,7 +32,7 @@ public class MyHashMap<K, V> {
         return size;
     }
 
-    void put(K key, V value) {
+    public void put(K key, V value) {
         if (key == null) {
             throw new NullPointerException("key must not be null");
         }
@@ -71,20 +71,28 @@ public class MyHashMap<K, V> {
         if (key == null) {
             throw new NullPointerException("key must not be null");
         }
+
         int hash = key.hashCode();
         int idx = Math.floorMod(hash, table.length);
+        Node<K, V> prev = null;
         Node<K, V> node = table[idx];
         while (node != null) {
             if (hash == node.hash && node.key.equals(key)) {
-                table[idx] = node.next;
+                if (prev == null) {
+                    table[idx] = node.next;
+                } else {
+                    prev.next = node.next;
+                }
                 size--;
                 return;
             }
+            prev = node;
             node = node.next;
         }
 
     }
 
+    @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Key:Value\n");
