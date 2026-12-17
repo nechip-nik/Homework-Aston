@@ -1,20 +1,22 @@
 package intensive2.homework1;
 
-public class MyHashMap<K,V> {
+public class MyHashMap<K, V> {
 
-    private static class Node<K,V>{
+    private static class Node<K, V> {
         private int hash;
         private K key;
         private V value;
-        private Node<K,V> next;
-        public Node(int hash, K key, V value, Node<K,V> next) {
+        private Node<K, V> next;
+
+        public Node(int hash, K key, V value, Node<K, V> next) {
             this.hash = hash;
             this.key = key;
             this.value = value;
             this.next = next;
         }
     }
-    private Node<K,V>[] table;
+
+    private Node<K, V>[] table;
     private int size;
 
     @SuppressWarnings("unchecked")
@@ -22,49 +24,59 @@ public class MyHashMap<K,V> {
         if (capacity <= 0) {
             throw new IllegalArgumentException("capacity must be > 0");
         }
-        table = (Node<K,V>[]) new Node[capacity];
+        table = (Node<K, V>[]) new Node[capacity];
 
     }
+
+    public int getSize() {
+        return size;
+    }
+
     void put(K key, V value) {
         if (key == null) {
             throw new NullPointerException("key must not be null");
         }
         int hash = key.hashCode();
-        Node<K,V> node = table[hash % table.length];
+        int idx = Math.floorMod(hash, table.length);
+        Node<K, V> node = table[idx];
         while (node != null) {
-            if (hash == node.hash && node.key.equals(key) ) {
+            if (hash == node.hash && node.key.equals(key)) {
                 node.value = value;
                 return;
             }
             node = node.next;
         }
-        table[hash % table.length] = new Node<>(hash, key, value,null);
+        table[idx] = new Node<>(hash, key, value, table[idx]);
         size++;
 
     }
+
     public V get(K key) {
         if (key == null) {
             throw new NullPointerException("key must not be null");
         }
         int hash = key.hashCode();
-        Node<K,V> node = table[hash % table.length];
+        int idx = Math.floorMod(hash, table.length);
+        Node<K, V> node = table[idx];
         while (node != null) {
-            if (hash == node.hash && node.key.equals(key) ) {
+            if (hash == node.hash && node.key.equals(key)) {
                 return node.value;
             }
             node = node.next;
         }
         return null;
     }
+
     public void remove(K key) {
         if (key == null) {
             throw new NullPointerException("key must not be null");
         }
         int hash = key.hashCode();
-        Node<K,V> node = table[hash % table.length];
+        int idx = Math.floorMod(hash, table.length);
+        Node<K, V> node = table[idx];
         while (node != null) {
-            if (hash == node.hash && node.key.equals(key) ) {
-                table[hash % table.length] = node.next;
+            if (hash == node.hash && node.key.equals(key)) {
+                table[idx] = node.next;
                 size--;
                 return;
             }
@@ -72,12 +84,20 @@ public class MyHashMap<K,V> {
         }
 
     }
+
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        for (Node<K,V> node : table) {
-            if (node != null) {
-                sb.append(node.key).append(" -> ").append(node.value).append("\n");
+        sb.append("Key:Value\n");
+        for (int i = 0; i < table.length; i++) {
+            Node<K, V> current = table[i];
+            if (current == null) continue;
+
+            while (current != null) {
+                sb.append(current.key).append(":").append(current.value);
+                if (current.next != null) sb.append(" -> ");
+                current = current.next;
             }
+            sb.append("\n");
         }
         return sb.toString();
     }
