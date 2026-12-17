@@ -40,7 +40,7 @@ public class MyHashMap<K, V> {
         int idx = Math.floorMod(hash, table.length);
         Node<K, V> node = table[idx];
         while (node != null) {
-            if (hash == node.hash && node.key.equals(key)) {
+            if ((hash == node.hash) && ((node.key == key) || node.key.equals(key))) {
                 node.value = value;
                 return;
             }
@@ -59,7 +59,7 @@ public class MyHashMap<K, V> {
         int idx = Math.floorMod(hash, table.length);
         Node<K, V> node = table[idx];
         while (node != null) {
-            if (hash == node.hash && node.key.equals(key)) {
+            if ((hash == node.hash) && ((node.key == key) || node.key.equals(key))) {
                 return node.value;
             }
             node = node.next;
@@ -77,7 +77,7 @@ public class MyHashMap<K, V> {
         Node<K, V> prev = null;
         Node<K, V> node = table[idx];
         while (node != null) {
-            if (hash == node.hash && node.key.equals(key)) {
+            if ((hash == node.hash) && ((node.key == key) || node.key.equals(key))) {
                 if (prev == null) {
                     table[idx] = node.next;
                 } else {
