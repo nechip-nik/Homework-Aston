@@ -48,6 +48,9 @@ public class MyHashMap<K, V> {
         }
         table[idx] = new Node<>(hash, key, value, table[idx]);
         size++;
+        if (size > table.length * 0.75) {
+            resize();
+        }
 
     }
 
@@ -90,6 +93,26 @@ public class MyHashMap<K, V> {
             node = node.next;
         }
 
+    }
+
+
+    @SuppressWarnings("unchecked")
+    void resize() {
+        Node<K, V>[] oldTable = table;
+        int capacity = oldTable.length * 2;
+        Node<K, V>[] newTable = (Node<K, V>[]) new Node[capacity];
+        for (Node<K, V> head : oldTable) {
+            Node<K, V> cur = head;
+            while (cur != null) {
+                Node<K, V> next = cur.next;
+                int idx = Math.floorMod(cur.hash, newTable.length);
+                cur.next = newTable[idx];
+                newTable[idx] = cur;
+                cur = next;
+
+            }
+        }
+        table = newTable;
     }
 
     @Override
